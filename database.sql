@@ -1,0 +1,20 @@
+create table public.lessons(id text primary key, content jsonb not null);
+create table public.teachers(id uuid primary key references auth.users(id));
+create table public.submissions(id uuid primary key default gen_random_uuid(), student uuid not null default auth.uid() references auth.users(id), lesson text not null references public.lessons(id), answers jsonb not null, created_at timestamptz default now(), grade integer check(grade between 0 and 100));
+alter table public.lessons enable row level security;
+alter table public.teachers enable row level security;
+alter table public.submissions enable row level security;
+create policy teacher_self on public.teachers for select to authenticated using(id=auth.uid());
+create policy lesson_read on public.lessons for select to authenticated using(true);
+create policy lesson_write on public.lessons for all to authenticated using(exists(select 1 from public.teachers where id=auth.uid())) with check(exists(select 1 from public.teachers where id=auth.uid()));
+create policy submission_read on public.submissions for select to authenticated using(student=auth.uid() or exists(select 1 from public.teachers where id=auth.uid()));
+create policy submission_insert on public.submissions for insert to authenticated with check(student=auth.uid() and grade is null);
+create policy submission_grade on public.submissions for update to authenticated using(exists(select 1 from public.teachers where id=auth.uid())) with check(exists(select 1 from public.teachers where id=auth.uid()));
+revoke all on public.teachers,public.lessons,public.submissions from anon,authenticated;
+grant select on public.teachers to authenticated;
+grant select,insert,update,delete on public.lessons to authenticated;
+grant select on public.submissions to authenticated;
+grant insert(lesson,answers) on public.submissions to authenticated;
+grant update(grade) on public.submissions to authenticated;
+-- Create teacher account in Auth first, then run as administrator:
+-- insert into public.teachers(id) values ('TEACHER-UUID');
