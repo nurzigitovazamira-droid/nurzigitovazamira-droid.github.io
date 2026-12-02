@@ -25,10 +25,10 @@
   <header class="top"><a href="index.html" style="color:white">← Басты бет</a>
     <div class="eyebrow">АП 08 Педиатриядағы мейіргер ісі · 2 курс</div>
     <h1>Баланың тыныс алуын бағалау</h1>
-    <p>Тыныс қозғалысын зерттеңіз, дыбыстарды тыңдаңыз, 60 секунд санаңыз және үш БШАЫЕ жағдайын жіктеңіз. Соңында нәтижені сақтап, оқытушыға жіберіңіз.</p>
+    <p>Тыныс қозғалысын зерттеңіз, дыбыстарды тыңдаңыз, 60 секунд санаңыз және үш БШАЫЕ жағдайын жіктеңіз. Соңында нәтиже осы браузердегі журналға сақталады.</p>
     <div class="pills"><span class="pill">1 Қараңыз · 1 мин</span><span class="pill">2 Тыңдаңыз · 1 мин</span><span class="pill">3 Санаңыз · 2 мин</span><span class="pill">4 Жіктеңіз · 2 мин</span><span class="pill">Чек-парақ көрсету · 19 мин</span></div>
   </header>
-  <section class="card" style="margin:18px 0"><h3>Студенттің тапсырмасы</h3><label>Аты-жөні <input id="studentName" autocomplete="off"></label> <label>Тобы <input id="studentGroup" autocomplete="off"></label><p>Бағалау: тынысты санау — 40 балл; үш жағдай — әрқайсысы 20 балл. Алғашқы жауап есептеледі. Екі жас тобынан біреуін таңдаңыз.</p><p id="studentScore" role="status">Орындалды: 0/4 · 0/100 балл</p><button class="btn" id="saveStudent" disabled>Қайта жіберу</button><p id="sendStatus" role="status">Төрт бағаланатын тапсырма аяқталғанда нәтиже Google Sheets журналына жіберіледі.</p><p class="tiny">Аты-жөніңіз бен тобыңыз оқытушының журналына жіберіледі. Бұл қорғалған емтихан емес.</p></section><nav class="tabs" aria-label="Көрсетілім қадамдары">
+  <section class="card" style="margin:18px 0"><h3>Студенттің тапсырмасы</h3><label>Аты-жөні <input id="studentName" autocomplete="off"></label> <label>Тобы <input id="studentGroup" autocomplete="off"></label><p>Бағалау: тынысты санау — 40 балл; үш жағдай — әрқайсысы 20 балл. Алғашқы жауап есептеледі. Екі жас тобынан біреуін таңдаңыз.</p><p id="studentScore" role="status">Орындалды: 0/4 · 0/100 балл</p><button class="btn" id="saveStudent" disabled>Нәтижені сақтау</button><a href="practicum.html#journal-section">Жеке бағалау журналын ашу</a><p id="sendStatus" role="status">Төрт тапсырма аяқталғанда нәтиже осы браузердегі жеке бағалау журналына сақталады.</p><p class="tiny">Нәтиже басқа құрылғыға автоматты жіберілмейді. Бұл қорғалған емтихан емес.</p></section><nav class="tabs" aria-label="Көрсетілім қадамдары">
     <button type="button" data-tab="look" aria-selected="true">1. Қараңыз</button>
     <button type="button" data-tab="listen" aria-selected="false">2. Тыңдаңыз</button>
     <button type="button" data-tab="count" aria-selected="false">3. Санаңыз</button>
@@ -187,19 +187,17 @@
 
   const marks={};
   function mark(k,v){if(Object.hasOwn(marks,k))return;marks[k]=v;const n=Object.keys(marks).length;$('#studentScore').textContent=`Орындалды: ${n}/4 · ${Object.values(marks).reduce((a,b)=>a+b,0)}/100 балл`;$('#saveStudent').disabled=n!==4;if(n===4)sendResult();}
-  let sending=false,sent=false;
-  async function sendResult(){
-    if(sending||sent||Object.keys(marks).length!==4)return;
+  let sent=false;
+  function sendResult(){
+    if(sent||Object.keys(marks).length!==4)return;
     const name=$('#studentName').value.trim(),group=$('#studentGroup').value.trim(),status=$('#sendStatus');
     if(!name||!group){status.textContent='Аты-жөніңізді және тобыңызды енгізіңіз.';return;}
-    sending=true;$('#saveStudent').disabled=true;status.textContent='Нәтиже жіберілуде…';
     try{
-      const response=await fetch('https://script.google.com/macros/s/AKfycbzvE2LzVFeGmZ8AjR789jq65sAHr5ESnYGDUjkv4v2WdatypevfO79VHdWhPlUw7Ck/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({name,group,score:Object.values(marks).reduce((a,b)=>a+b,0)})});
-      const result=await response.json();
-      if(!response.ok||result.success!==true)throw Error('not confirmed');
-      sent=true;status.textContent='Нәтиже электрондық журналға тіркелді.';$('#studentName').readOnly=true;$('#studentGroup').readOnly=true;
-    }catch(e){status.textContent='Тіркелгені расталмады. Оқытушыдан журналды тексеруді сұраңыз; жазба жоқ болса ғана қайта жіберіңіз.';}
-    finally{sending=false;$('#saveStudent').disabled=sent;}
+      const records=JSON.parse(localStorage.getItem('zjournal')||'[]');
+      records.push({student:name,group,total:Object.values(marks).reduce((a,b)=>a+b,0),date:new Date().toLocaleString(),type:'3D және БШАЫЕ',details:marks,note:''});
+      localStorage.setItem('zjournal',JSON.stringify(records));sent=true;
+      status.textContent='Нәтиже осы құрылғыдағы жеке бағалау журналына сақталды.';$('#saveStudent').disabled=true;$('#studentName').readOnly=true;$('#studentGroup').readOnly=true;
+    }catch(e){status.textContent='Сақтау мүмкін болмады. Қайта көріңіз.';}
   }
   $('#saveStudent').onclick=sendResult;
   $('#studentName').addEventListener('change',sendResult);
