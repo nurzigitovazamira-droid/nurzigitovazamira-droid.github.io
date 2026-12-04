@@ -28,7 +28,7 @@
     <p>Тыныс қозғалысын зерттеңіз, дыбыстарды тыңдаңыз, 60 секунд санаңыз және үш БШАЫЕ жағдайын жіктеңіз. Соңында нәтиже осы браузердегі журналға сақталады.</p>
     <div class="pills"><span class="pill">1 Қараңыз · 1 мин</span><span class="pill">2 Тыңдаңыз · 1 мин</span><span class="pill">3 Санаңыз · 2 мин</span><span class="pill">4 Жіктеңіз · 2 мин</span><span class="pill">Чек-парақ көрсету · 19 мин</span></div>
   </header>
-  <section class="card" style="margin:18px 0"><h3>Студенттің тапсырмасы</h3><label>Аты-жөні <input id="studentName" autocomplete="off"></label> <label>Тобы <input id="studentGroup" autocomplete="off"></label><p>Бағалау: тынысты санау — 40 балл; үш жағдай — әрқайсысы 20 балл. Алғашқы жауап есептеледі. Екі жас тобынан біреуін таңдаңыз.</p><p id="studentScore" role="status">Орындалды: 0/4 · 0/100 балл</p><button class="btn" id="saveStudent" disabled>Нәтижені сақтау</button><a href="practicum.html#journal-section">Жеке бағалау журналын ашу</a><p id="sendStatus" role="status">Төрт тапсырма аяқталғанда нәтиже осы браузердегі жеке бағалау журналына сақталады.</p><p class="tiny">Нәтиже басқа құрылғыға автоматты жіберілмейді. Бұл қорғалған емтихан емес.</p></section><nav class="tabs" aria-label="Көрсетілім қадамдары">
+  <section class="card" style="margin:18px 0"><h3>Студенттің тапсырмасы</h3><label>Аты-жөні <input id="studentName" autocomplete="off"></label> <label>Тобы <input id="studentGroup" autocomplete="off"></label><p>Бағалау: тынысты санау — 40 балл; үш жағдай — әрқайсысы 20 балл. Алғашқы жауап есептеледі. Екі жас тобынан біреуін таңдаңыз. Бұл 3D ішіндегі 100 ұпайлық өзіндік тексеру; сабақ журналында нәтиже 10 баллға ауысады. Чек-парақтың 60 балымен бірге практика 70 балл болады.</p><p id="studentScore" role="status">Орындалды: 0/4 · 0/100 балл</p><button class="btn" id="saveStudent" disabled>Нәтижені сақтау</button><a href="practicum.html#journal-section">Жеке бағалау журналын ашу</a><p id="sendStatus" role="status">Төрт тапсырма аяқталғанда нәтиже осы браузердегі жеке бағалау журналына сақталады.</p><p class="tiny">Нәтиже басқа құрылғыға автоматты жіберілмейді. Бұл қорғалған емтихан емес.</p></section><nav class="tabs" aria-label="Көрсетілім қадамдары">
     <button type="button" data-tab="look" aria-selected="true">1. Қараңыз</button>
     <button type="button" data-tab="listen" aria-selected="false">2. Тыңдаңыз</button>
     <button type="button" data-tab="count" aria-selected="false">3. Санаңыз</button>
@@ -196,7 +196,7 @@
       const records=JSON.parse(localStorage.getItem('zjournal')||'[]');
       records.push({student:name,group,total:Object.values(marks).reduce((a,b)=>a+b,0),date:new Date().toLocaleString(),type:'3D және БШАЫЕ',details:marks,note:''});
       localStorage.setItem('zjournal',JSON.stringify(records));sent=true;
-      status.textContent='Нәтиже осы құрылғыдағы жеке бағалау журналына сақталды.';$('#saveStudent').disabled=true;$('#studentName').readOnly=true;$('#studentGroup').readOnly=true;
+      status.textContent='Нәтиже осы құрылғыдағы жеке бағалау журналына сақталды; сабақ журналында 10 баллға ауысады.';$('#saveStudent').disabled=true;$('#studentName').readOnly=true;$('#studentGroup').readOnly=true;
     }catch(e){status.textContent='Сақтау мүмкін болмады. Қайта көріңіз.';}
   }
   $('#saveStudent').onclick=sendResult;
