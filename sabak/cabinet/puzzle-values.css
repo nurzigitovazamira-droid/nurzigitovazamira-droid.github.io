@@ -1,0 +1,13 @@
+.value-ribbon{position:absolute;left:32%;top:2%;z-index:2;max-width:58%;padding:12px 19px;border:2px solid #efd38e;border-radius:14px;background:#073c4bda;color:#fff;font-size:clamp(12px,1.5vw,22px);font-weight:900;text-align:center;box-shadow:0 6px 18px #032b38a6;pointer-events:none}
+.value-ribbon small{display:block;color:#ffdea6;font-size:.78em;margin-top:3px}
+.puzzle-board{grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(2,1fr)!important;width:min(480px,84vw)!important;max-height:51vh;aspect-ratio:1;margin:12px auto!important}
+.puzzle-value-question{display:none;margin:12px auto 4px;padding:14px;border-radius:12px;background:#e7f2ed;color:#174653;font-size:clamp(17px,1.7vw,24px);font-weight:900;line-height:1.3}
+.puzzle-value-question.open{display:block}
+.puzzle-value-answer{display:none;margin:8px 0;padding:10px 14px;border-radius:9px;background:#fff1d8;color:#503d25;font-size:17px;line-height:1.4}
+.puzzle-value-answer.open{display:block}
+.puzzle-value-controls{display:none;gap:10px;justify-content:center;flex-wrap:wrap}.puzzle-value-controls.open{display:flex}
+.puzzle-credit{display:block;font-size:12px;margin:8px auto;color:#476b70}
+.puzzle-credit a{color:#276a7a}
+@media(max-width:760px){.value-ribbon{left:28%;max-width:68%;padding:8px;font-size:11px}.puzzle-board{max-height:43vh}}
+.puzzle-award{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:12px 0;background:#eef8e9;border:2px solid #9ac78d;border-radius:9px;color:#20503b;font-weight:700;font-size:16px}
+.puzzle-award input{width:21px;height:21px;accent-color:#168161;flex:none}

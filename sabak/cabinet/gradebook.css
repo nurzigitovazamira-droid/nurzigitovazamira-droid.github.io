@@ -1,0 +1,43 @@
+.student-chip{display:inline-block;margin-top:10px;padding:8px 13px;border-radius:999px;background:#e4f3ef;color:#125966;font-size:16px;font-weight:800}
+.student-chip:empty{display:none}
+.game-card .game-student{display:inline-block;margin:1px auto 8px;padding:7px 12px;border-radius:999px;background:#e9f5f1;color:#125966;font-weight:800}
+.game-student:empty{display:none!important}
+#save-oral{margin:12px 10px 4px 0;border:0;border-radius:10px;padding:10px 15px;background:#136e77;color:#fff;cursor:pointer;font-weight:800}
+.oral-status{display:inline-block;font-size:15px;font-weight:700;color:#176c5f}
+#journal-open{background:#176e79;color:#fff;white-space:nowrap}
+.grade-overlay{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:16px;background:#072d3bdf}
+.grade-overlay.open{display:flex}
+.grade-panel{width:min(1240px,100%);max-height:95vh;overflow:auto;background:#fff;border-radius:22px;padding:clamp(17px,2.8vw,32px);box-shadow:0 25px 75px #001b2ab5}
+.grade-panel.small-panel{width:min(620px,100%)}
+.grade-head{display:flex;align-items:start;justify-content:space-between;gap:14px}
+.grade-head h2{font-size:clamp(23px,3vw,34px);margin:0 0 7px;color:#123e4a}
+.grade-sub{margin:0 0 17px;color:#42616a;font-size:16px;line-height:1.4}
+.grade-close{border:0;border-radius:9px;background:#e5efed;color:#14505a;padding:9px 13px;cursor:pointer;font-weight:800}
+.grade-select{width:100%;border:2px solid #a7d3d0;border-radius:11px;padding:12px 14px;background:#fff;color:#164855;font:inherit;font-size:18px}
+.grade-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:18px}
+.grade-actions button,.grade-action{border:0;border-radius:10px;padding:10px 15px;background:#146b78;color:#fff;cursor:pointer;font:inherit;font-weight:750}
+.grade-actions button.secondary,.grade-action.secondary{background:#e6f0ed;color:#165465}
+.grade-actions button:disabled{opacity:.48;cursor:not-allowed}
+.grade-note{font-size:15px;color:#496670;line-height:1.45;margin:13px 0}
+.grade-note.warn{color:#a24432;font-weight:700}
+.grade-grid{overflow:auto;border:1px solid #c7ddd9;border-radius:12px;margin-top:12px}
+.grade-table{width:100%;border-collapse:collapse;min-width:800px;font-size:15px}
+.grade-table th,.grade-table td{padding:11px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid #dbe9e6}
+.grade-table th{background:#e6f4f0;color:#164a56;font-size:15px;position:sticky;top:0}
+.grade-table tbody tr:nth-child(even){background:#f7faf9}
+.grade-table td:first-child{font-weight:750;white-space:nowrap}
+.grade-table .case-cell{font-size:14px;color:#42636b;min-width:140px}
+.grade-table input{width:90px;max-width:100%;border:1px solid #a9c8c5;border-radius:7px;padding:8px;color:#154653;background:#fff;font:inherit}
+.grade-table .oral-grade{font-weight:800;color:#126c72}
+.grade-table .total{font-size:18px;font-weight:900;color:#155d68;white-space:nowrap}
+.grade-table .partial{display:block;color:#61747a;font-size:13px;font-weight:500}
+.grade-config{margin-top:20px;border-top:1px solid #d8e8e4;padding-top:15px}
+.grade-config h3{font-size:20px;margin:0 0 6px}
+.grade-config-row{display:grid;grid-template-columns:minmax(180px,2fr) minmax(80px,.65fr) minmax(90px,.8fr) auto;gap:8px;align-items:end;margin:9px 0}
+.grade-config-row label{font-size:14px;font-weight:700;color:#315862}
+.grade-config-row input{display:block;width:100%;padding:9px;border:1px solid #a9c8c5;border-radius:7px;font:inherit;color:#164957}
+.grade-remove{border:0;border-radius:8px;background:#f8e8df;color:#924b34;padding:9px;cursor:pointer;font-weight:750}
+.grade-status{min-height:22px;margin:12px 0 0;font-size:15px;font-weight:700;color:#a24532}
+@media(max-width:700px){.grade-panel{padding:15px}.grade-config-row{grid-template-columns:1fr 1fr}.grade-config-row label:first-child{grid-column:1 / -1}.grade-actions button{flex:1}.grade-table{font-size:14px}}
+/* Бекітілген 15 + 70 + 15 шкаласы өзгермейді. */
+#journal-overlay .grade-panel > .grade-config{display:none}

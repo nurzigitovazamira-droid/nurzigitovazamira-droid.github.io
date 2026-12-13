@@ -1,0 +1,58 @@
+body>footer{flex-wrap:wrap;gap:10px}
+body>footer>span:first-child{flex:1 1 320px}
+#detective-open{background:#533a72;color:#fff;white-space:nowrap}
+.grade-remove:disabled{opacity:.35;cursor:not-allowed}
+.detective-overlay{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:#071d2bdf}
+.detective-overlay.open{display:flex}
+.detective-panel{width:min(1120px,100%);max-height:95vh;overflow:auto;border-radius:22px;padding:clamp(18px,2.5vw,32px);background:#f6f3ed;box-shadow:0 25px 85px #00111fbd;color:#203545}
+.detective-panel.selector{width:min(670px,100%)}
+.detective-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.detective-kicker{font-size:14px;font-weight:800;letter-spacing:.14em;color:#805238;text-transform:uppercase}
+.detective-top h2{margin:5px 0 6px;font-size:clamp(26px,3.2vw,42px);color:#1b3447}
+.detective-top p{margin:0 0 15px;font-size:16px;line-height:1.45;color:#4c606a}
+.detective-close{border:0;border-radius:9px;background:#e4e4de;color:#234252;padding:10px 15px;cursor:pointer;font-weight:800}
+.detective-select-label{display:block;font-size:16px;font-weight:800;margin:15px 0 7px}
+.detective-select{width:100%;font:inherit;font-size:18px;padding:12px;border:2px solid #a2aabc;border-radius:10px;background:#fff;color:#1c3549}
+.detective-button{border:0;border-radius:10px;padding:11px 17px;background:#244f68;color:white;font:inherit;font-weight:800;cursor:pointer}
+.detective-button:disabled{opacity:.48;cursor:not-allowed}
+.detective-button.muted{background:#e7e7e3;color:#244558}
+.detective-button.reveal-key{background:#8d593d}
+.detective-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:17px 0}
+.detective-progress{color:#596b73;font-size:15px;margin-top:11px}
+.detective-pair-help{background:#e6ece8;border-left:5px solid #477e86;border-radius:9px;padding:12px 15px;font-size:15px;line-height:1.4}
+.pair-button{background:#533a72}
+.detective-pair-status{display:none;margin-top:13px;color:#2e6370;font-weight:850}
+.detective-unpair{display:none}
+.detective-panel.paired .detective-pair-status,.detective-panel.paired .detective-unpair{display:inline-block}
+.detective-panel.paired .detective-grid,.detective-panel.paired .detective-task,.detective-panel.paired .detective-stance,.detective-panel.paired #detective-accept{display:none}
+.detective-panel.paired .detective-answer{margin-top:12px}
+.detective-badge{display:inline-block;padding:7px 12px;background:#e6e0cc;border-radius:999px;color:#5d4c36;font-weight:800;font-size:15px}
+.detective-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0}
+.detective-paper{background:#fff;border:1px solid #dedbd1;border-top:5px solid #466d79;border-radius:12px;padding:20px;box-shadow:0 6px 20px #183f4d12;min-height:200px}
+.detective-paper.action-paper{border-top-color:#ab7556}
+.detective-paper h3{font-size:19px;margin:0 0 12px;color:#244a5d}
+.detective-paper p{font-size:clamp(17px,1.7vw,22px);line-height:1.48;margin:0}
+.detective-task{background:#e6ece8;border-left:5px solid #36808a;border-radius:10px;padding:13px 17px;font-size:17px;line-height:1.42}
+.detective-stance{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:15px 0}
+.detective-stance strong{margin-right:4px}
+.detective-stance button{border:2px solid #9cadb0;border-radius:100px;padding:9px 16px;background:#fff;color:#224559;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.detective-stance button[aria-pressed="true"]{border-color:#834e6b;background:#e9dce4;color:#5d2d4c}
+.detective-stance button:disabled{cursor:default}
+.detective-answer{display:none;background:#fff;border:2px solid #ded8c8;border-radius:13px;padding:19px;margin-top:15px}
+.detective-answer.open{display:block}
+.detective-comparison{background:#e7eff0;border-left:5px solid #477b83;border-radius:8px;padding:12px 15px;font-weight:800;margin-bottom:14px}
+.detective-verdict{font-size:23px;font-weight:900;margin:0 0 12px;color:#7a3c52}
+.detective-answer p{font-size:17px;line-height:1.5;margin:0 0 12px}
+.detective-answer h3{margin:20px 0 9px;font-size:20px}
+.detective-answer a{font-size:14px;color:#1b6679}
+.detective-rubric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detective-criterion{min-width:0;margin:0;padding:10px;background:#edf4f1;border:1px solid #c7d9d5;border-radius:10px}
+.detective-criterion legend{padding:0 6px;color:#25505d;font-size:16px;font-weight:900}
+.detective-rubric label{display:flex;align-items:flex-start;gap:10px;padding:8px 4px;font-size:15px;font-weight:650;line-height:1.35;cursor:pointer}
+.detective-rubric input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:#437d78;cursor:pointer}
+.detective-score{font-size:24px;font-weight:900;color:#1a6870;margin:13px 0}
+.detective-message{font-size:15px;font-weight:750;color:#176a5c;min-height:24px}
+.detective-note{font-size:14px;line-height:1.4;color:#5d6b70}
+@media(max-width:750px){.detective-grid,.detective-rubric{grid-template-columns:1fr}.detective-paper{min-height:auto}.detective-panel{padding:17px}}
+.detective-decision-label{display:flex;align-items:center;gap:12px;padding:14px 17px;margin:15px 0;background:#eaf6ed;border:2px solid #77a894;border-radius:12px;font-weight:bold;color:#184a41;font-size:18px}
+.detective-decision-label input{width:23px;height:23px;accent-color:#116e60;flex:none}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>PediMed AI · Журналды көрсету</title>
+<style>[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#092d36;color:#f6ffff;font:clamp(17px,2vw,30px)/1.45 system-ui,sans-serif}main{padding:clamp(12px,4vw,54px)}a{color:#a6e3ec}button,input{font:inherit}button{padding:.45em .65em;margin:.2em;border-radius:.5em;border:0;background:#d8f4f4;color:#0c3842;cursor:pointer}.scroll{overflow:auto}table{min-width:680px;width:100%;border-collapse:collapse;background:#16424c}th,td{text-align:left;padding:.45em .65em;border:1px solid #38727d}tr:nth-child(even){background:#215763}label{display:inline-block;margin:.35em 0}header p{max-width:65ch}</style></head>
+<body><main><header><a href="./">← Ашық сабақ мәзірі</a><h1>PediMed AI · Журналды көрсету</h1>
+<p>Оқытушы журналынан жүктелген «Excel үшін CSV» файлын таңдаңыз. Файл интернетке жіберілмейді және осы бетте сақталмайды. Сыныпқа көрсету алдында экранда кім көретінін ескеріңіз.</p></header>
+<label>Сабақ журналының CSV файлы <input id="file" type="file" accept=".csv,text/csv"></label>
+<p><label for="manual">Тек ойынға аты-жөндерді қосу (әр жолға бір студент, 8-ге дейін)</label><br><textarea id="manual" rows="5" style="font:inherit;width:min(100%,36em)"></textarea></p>
+<button id="manualSave">Мәтіндегі тізімді екі ойынға қолдану</button>
+<div id="controls" hidden><button id="apply">CSV тізімін екі ойынға қолдану</button><button id="names">Аты-жөнін көрсету</button><button id="scores">Бағаларды көрсету</button><button id="full" hidden>Толық экран</button><button id="clear">Экранды және ойын тізімін тазарту</button></div>
+<p id="message" role="status"></p><div class="scroll" id="grid"></div></main>
+<script>
+const $=id=>document.getElementById(id);let rows=[],head=[],names=false,scores=false,readId=0;
+function parse(text,sep){let rows=[],row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted;}else if(!quoted&&c===sep){row.push(cell);cell='';}else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(Boolean))rows.push(row);row=[];cell='';}else cell+=c;}if(quoted)throw Error('CSV тырнақшалары дұрыс жабылмаған.');row.push(cell);if(row.some(Boolean))rows.push(row);return rows;}
+function draw(){const table=document.createElement('table'),h=table.createTHead().insertRow(), body=table.createTBody();head.forEach((v,i)=>{const th=document.createElement('th');th.scope='col';th.textContent=i===0?(names?v:'Қатысушы'):v;h.append(th);});rows.forEach((r,j)=>{const tr=body.insertRow();head.forEach((v,i)=>{tr.insertCell().textContent=i===0?(names?r[0]:'Студент '+(j+1)):(scores?r[i]||'—':'—');});});$('grid').replaceChildren(table);$('names').textContent=names?'Аты-жөнін жасыру':'Аты-жөнін көрсету';$('scores').textContent=scores?'Бағаларды жасыру':'Бағаларды көрсету';}
+function saveRoster(items){
+ const v=items.map(n=>n.trim()).filter(Boolean);
+ if(!v.length||v.length>8||v.some(n=>n.length>120)||new Set(v.map(n=>n.toLocaleLowerCase())).size!==v.length){$('message').textContent='Қайталанбайтын 1–8 аты-жөн керек.';return;}
+ try{sessionStorage.setItem('pedimed-open-roster',JSON.stringify(v));sessionStorage.removeItem('pediatriya-masterclass-journal-v2-open-classroom');$('message').textContent=v.length+' студент осы терезедегі екі ойынға қосылды. «Ашық сабақ мәзірі» арқылы ойынды осы терезеде ашыңыз.';}catch{$('message').textContent='Осы браузер тізімді сақтауға рұқсат етпеді.';}
+}
+$('manualSave').onclick=()=>saveRoster($('manual').value.split(/\r?\n/));
+$('apply').onclick=()=>saveRoster(rows.map(r=>r[0]));
+function clear(){readId++;rows=[];head=[];names=false;scores=false;$('file').value='';$('manual').value='';try{sessionStorage.removeItem('pedimed-open-roster');sessionStorage.removeItem('pediatriya-masterclass-journal-v2-open-classroom');}catch{}$('grid').replaceChildren();$('controls').hidden=true;$('message').textContent='';}
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const id=++readId;rows=[];head=[];names=false;scores=false;$('grid').replaceChildren();$('controls').hidden=true;try{
+ if(f.size>2*1024*1024)throw Error('Файл 2 МБ-тан аспауы керек.');
+ const text=(await f.text()).replace(/^\uFEFF/,'');if(id!==readId)return;
+ const first=text.split(/\r?\n/,1)[0];const parsed=parse(text,first.includes(';')?';':',');
+ if(!parsed[0]||!/^Студент$/i.test(parsed[0][0].trim())||parsed[0].length<5||parsed[0].length>6||!/Жалпы/.test(parsed[0][parsed[0].length-1]))throw Error('PediMed оқытушы журналынан жүктелген сабақ CSV файлын таңдаңыз.');
+ head=parsed.shift();rows=parsed.filter(x=>x.length===head.length&&x[0]).slice(0,200);$('controls').hidden=false;$('message').textContent=rows.length+' жол жүктелді. Аты-жөндер мен бағалар әдепкіде жасырылған.';draw();
+}catch(e){if(id===readId)$('message').textContent=e.message;}};
+$('names').onclick=()=>{names=!names;draw();};$('scores').onclick=()=>{scores=!scores;draw();};$('clear').onclick=clear;
+if(document.documentElement.requestFullscreen){$('full').hidden=false;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+</script></body></html>
